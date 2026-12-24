@@ -138,16 +138,6 @@ Spam-Classification-Model/
 └── README.md
 ```
 
-## Model Comparison
-
-The Jupyter Notebook compares five classification algorithms:
-
-- Support Vector Machine
-- Multinomial Naive Bayes
-- Decision Tree
-- Random Forest
-- XGBoost
-
 ## Author
 
 **Debasish Bisoi**
