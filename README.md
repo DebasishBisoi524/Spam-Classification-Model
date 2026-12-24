@@ -48,7 +48,7 @@ Training prints a classification report and generates two files locally. Git ign
 ### 3. Start the server
 
 ```bash
-python -m uvicorn api.main:app --reload
+uv run fastapi dev api/main.py
 ```
 
 Open [**SpamCheck**](http://127.0.0.1:8000/ui/). FastAPI serves the page and the prediction endpoint together. Opening the HTML file directly bypasses the server.
