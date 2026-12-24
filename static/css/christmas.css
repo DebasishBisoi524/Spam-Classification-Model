@@ -1,0 +1,145 @@
+/* Christmas night. The entire backdrop is outside the hit-testing layer. */
+:root { background: #062b31; }
+body {
+    background: transparent;
+    isolation: isolate;
+}
+.winter {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 52% 65%, #20917759, transparent 67%),
+        linear-gradient(172deg, #041e2a, #073839 47%, #12605c 80%, #5d9697);
+}
+.winter canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ornaments {
+    position: absolute;
+    top: -6px;
+    width: min(10vw, 171px, 18vh);
+    aspect-ratio: 160/300;
+    background: url("../assets/ornaments.svg") top center / 100% no-repeat;
+    transform-origin: center top;
+    animation: sway 7.6s ease-in-out infinite alternate;
+}
+.left { left: 1.3%; }
+.right { right: 1.3%; scale: -1 1; top: -34px; animation-delay: -4s; }
+@keyframes sway { from { transform: rotate(-1.8deg); } to { transform: rotate(2.3deg); } }
+.motion-paused .ornaments { animation-play-state: paused; }
+
+/* Header and the snowfall menu */
+header { width: min(1100px, 77%); color: white; position: relative; z-index: 2; }
+nav.row { color: #f6fffb; }
+nav a { background: #ecfffa0c; border-color: #c9efde50; }
+nav a:hover, nav button:hover, #snowMenu[aria-expanded="true"] { color: #ffd990; }
+nav a:hover { border-color: #ffe0a69e; }
+:where(header, main) :focus-visible { outline-color: #f5ca73; }
+.checker :focus-visible { outline-color: #109478; }
+.snow-control { position: relative; }
+#snowMenu .chevron { width: 14px; }
+#snowMenu[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+#snowOptions {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    width: 205px;
+    padding: 14px 11px;
+    border-radius: 18px;
+    color: var(--ink);
+    background: #fcfffe;
+    box-shadow: 0 12px 40px #00191640;
+}
+#snowOptions fieldset { padding: 0; margin: 0; border: 0; }
+#snowOptions legend { font-size: 15px; letter-spacing: -.2px; padding: 0 10px 8px; font-weight: 720; }
+#snowOptions label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-radius: 9px;
+    cursor: pointer;
+    letter-spacing: 0;
+    font-size: 14px;
+    font-weight: 540;
+    padding: 9px 10px;
+}
+#snowOptions label:hover { background: #e4f6ed; }
+#snowOptions label:has(:checked) { background: #d9f5e8; color: #006449; }
+#snowOptions input { margin: 0; width: 15px; height: 15px; accent-color: #006952; outline-color: var(--green); }
+#snowTip { color: var(--muted); font-size: 12.5px; line-height: 1.45; font-weight: 450; margin: 11px 10px 1px; }
+
+/* Keep all text legible over the night sky. */
+.heading { color: #fffdf7; text-shadow: 0 3px 24px #00272085; }
+.heading h1 em { color: #ffdb91; }
+.heading p { color: #e1f6f2; }
+.checker { border-color: #f8fffc; box-shadow: 0 16px 64px #001d2359, 0 4px 14px #001f2022; }
+.panel { --panel-bg: #def5ed; }
+.panel::before {
+    background-image: radial-gradient(#ffffff 1.4px, transparent 1.8px),
+        radial-gradient(#60bba57a 1px, transparent 1.25px);
+    background-size: 41px 41px, 28px 28px;
+}
+.note { color: #e0f3ee; text-shadow: 0 1px 6px #002f34, 0 1px 16px #00242c; }
+.note .icon { color: #cff5e1; }
+#poster { width: min(100%, 370px); }
+@media (min-width: 1061px) {
+    main { width: min(1000px, 82%); }
+    form { padding-inline: clamp(24px, 2.5vw, 38px); }
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+    .samples { column-gap: 6px; }
+    .samples button { padding-inline: 9px; }
+    .samples span { margin-right: 0; }
+}
+@media (max-width: 1060px) and (min-width: 761px) {
+    main { width: 88%; }
+    header { width: 81%; }
+    nav.row { gap: 17px; }
+    .ornaments { width: 8.4vw; }
+    .heading { margin-top: 3vh; }
+}
+@media (max-width: 760px) {
+    header { width: 90%; }
+    nav.row { gap: 13px; }
+    #snowMenu { display: grid; place-items: center; width: 34px; }
+    #snowMenu span, #snowMenu .chevron { display: none; }
+    #snowMenu .icon:first-child { display: block; width: 21px; height: 21px; }
+    #snowOptions { right: -78px; }
+    .ornaments { width: min(10vw, 62px); top: 60px; }
+    .left { left: 0; }
+    .right { right: 0; }
+    .note { color: #f6fffd; }
+    .heading p { font-size: 14.5px; }
+    .winter {
+        background: radial-gradient(ellipse at 52% 40%, #0b5850, transparent 72%), #052930;
+    }
+}
+@media (max-width: 530px) {
+    .ornaments { top: 60px; width: 45px; background-position: 0 -7px; }
+    .left { left: 1%; }
+    .right { right: 1%; }
+}
+@media (max-width: 380px) {
+    nav.row { gap: 7px; }
+    .logo { font-size: 17px; }
+    #snowMenu { width: 28px; }
+    .ornaments { width: 36px; }
+    .heading p { max-width: 265px; }
+    .heading { margin-top: 31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ornaments { animation: none; }
+}
+
+@media (max-height: 750px) and (min-width: 761px) {
+    header { padding: 14px 0; }
+    .heading { margin: 11px 0 22px; }
+    .heading p { margin-top: 14px; }
+    .note { margin-top: 16px; }
+    main { padding-bottom: 14px; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+    .samples button { padding-inline: 7px; font-size: 12px; }
+    .samples .icon { width: 14px; }
+}
