@@ -61,7 +61,7 @@ Training prints a classification report and writes two files that Git ignores. T
 With the virtual environment active, run the development server.
 
 ```bash
-python -m uvicorn api.main:app --reload
+uv run fastapi dev api/main.py
 ```
 
 If you use uv and the FastAPI CLI, you can also run `uv run fastapi dev api/main.py`.
